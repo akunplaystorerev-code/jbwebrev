@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Toko Elegan — Jual Beli</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #e9e9eb;
+      --card: #ffffff;
+      --accent: #1f6feb;
+      --muted: #6b6b6b;
+      --glass: rgba(255,255,255,0.6);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:'Inter',system-ui;
+      background:linear-gradient(180deg,var(--bg),#dcdde0);
+      padding:40px 20px;
+      display:flex;align-items:center;justify-content:center;
+    }
+    .container{
+      width:100%;max-width:1100px;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(250,250,250,.85));
+      border-radius:18px;box-shadow:0 10px 30px rgba(16,24,40,.12);
+      padding:28px;backdrop-filter:blur(6px);
+    }
+
+    header{display:flex;gap:16px;align-items:center;justify-content:space-between;margin-bottom:20px}
+    .brand{display:flex;align-items:center;gap:14px}
+    .logo{width:56px;height:56px;border-radius:12px;background:linear-gradient(135deg,var(--accent),#6dd3ff);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:18px;box-shadow:0 6px 18px rgba(31,111,235,.14)}
+    .actions{display:flex;gap:12px}
+    .btn{border:0;padding:10px 14px;border-radius:10px;cursor:pointer;font-weight:600;font-size:14px;transition:.18s;box-shadow:0 6px 12px rgba(16,24,40,.06)}
+    .btn.primary{background:var(--accent);color:#fff}
+    .btn.ghost{background:transparent;color:var(--muted);border:1px solid rgba(16,24,40,.04)}
+    .btn.primary:hover{transform:translateY(-3px);box-shadow:0 12px 24px rgba(31,111,235,.14)}
+
+    .content{display:grid;grid-template-columns:1fr 360px;gap:22px}
+    .products{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+    .card{background:var(--card);border-radius:14px;padding:16px;display:flex;gap:14px;align-items:center;box-shadow:0 6px 18px rgba(16,24,40,.04)}
+    .thumb{width:86px;height:86px;border-radius:12px;background:linear-gradient(135deg,#f3f6ff,#eef7ff);display:flex;align-items:center;justify-content:center;font-weight:700;color:#123456}
+    .meta h3{margin:0;font-size:16px}
+    .meta p{margin:6px 0 0;color:var(--muted);font-size:13px}
+
+    .actions-right{display:flex;flex-direction:column;gap:10px;align-items:flex-end}
+    .small-btn{padding:8px 12px;border-radius:10px;border:0;font-weight:600;cursor:pointer;font-size:13px}
+    .small-btn.buy{background:linear-gradient(90deg,var(--accent),#5bb8ff);color:#fff}
+    .small-btn.view{background:transparent;border:1px solid rgba(16,24,40,.06);color:var(--muted)}
+
+    aside.card-cart{padding:18px;border-radius:12px;background:linear-gradient(180deg,#fff,#fbfbfd)}
+    .cart-title{font-size:16px;font-weight:700;margin:0 0 12px}
+    .cart-empty{color:var(--muted);font-size:14px}
+    .cart-item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-top:1px dashed rgba(16,24,40,.04)}
+    .cart-item:first-of-type{border-top:0;padding-top:0}
+    .cart-total{display:flex;justify-content:space-between;font-weight:700;margin-top:12px}
+
+    footer{text-align:center;color:var(--muted);font-size:13px;margin-top:18px}
+
+    @media(max-width:880px){.content{grid-template-columns:1fr}.products{grid-template-columns:1fr}}
+
+    @keyframes cartGlow {
+      0% { box-shadow:0 0 0 rgba(31,111,235,0); }
+      50% { box-shadow:0 0 18px rgba(31,111,235,0.55); }
+      100% { box-shadow:0 0 0 rgba(31,111,235,0); }
+    }
+    .cart-glow { animation: cartGlow .4s ease-out; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">TE</div>
+        <div><h1>Toko Elegan</h1><p class="lead">Tampilan elegan & modern — Pilih, klik, dan beli.</p></div>
+      </div>
+      <div class="actions"><button class="btn ghost">Kategori</button><button class="btn primary">Masuk / Daftar</button></div>
+    </header>
+
+    <div class="content">
+      <main>
+        <h2 style="margin:0 0 12px">Daftar Barang</h2>
+        <div class="products">
+
+          <article class="card" data-id="1" data-name="web klasik" data-price="10000">
+            <div class="thumb">WK</div>
+            <div class="meta"><h3>web klasik</h3><p class="price">Rp10.000</p><p>Deskripsi singkat: tema klasik, rapi, dan minimal.</p></div>
+            <div class="actions-right"><button class="small-btn view">Lihat</button><button class="small-btn buy" onclick="addToCart(1)">Beli</button></div>
+          </article>
+
+          <article class="card" data-id="2" data-name="web keren" data-price="15000">
+            <div class="thumb">WK2</div>
+            <div class="meta"><h3>web keren</h3><p class="price">Rp15.000</p><p>Desain modern dengan elemen interaktif.</p></div>
+            <div class="actions-right"><button class="small-btn view">Lihat</button><button class="small-btn buy" onclick="addToCart(2)">Beli</button></div>
+          </article>
+
+          <article class="card" data-id="3" data-name="free req" data-price="18000">
+            <div class="thumb">FR</div>
+            <div class="meta"><h3>free req</h3><p class="price">Rp18.000</p><p>Permintaan kustom — cepat & personal.</p></div>
+            <div class="actions-right"><button class="small-btn view">Lihat</button><button class="small-btn buy" onclick="addToCart(3)">Beli</button></div>
+          </article>
+
+        </div>
+      </main>
+
+      <aside>
+        <div class="card-cart">
+          <h3 class="cart-title">Keranjang</h3>
+          <div id="cart-list"><p class="cart-empty">Keranjang kosong — tambahkan barang dengan menekan tombol <strong>Beli</strong>.</p></div>
+          <div id="cart-summary" style="display:none">
+            <div class="cart-total"><span>Total:</span><span id="cart-total">Rp0</span></div>
+            <div style="margin-top:12px;display:flex;gap:8px"><button class="btn ghost" onclick="clearCart()">Bersihkan</button><button class="btn primary" onclick="checkout()">Bayar</button></div>
+          </div>
+        </div>
+        <footer><p>&copy; 2025 Toko Elegan — Semua hak dilindungi.</p></footer>
+      </aside>
+    </div>
+  </div>
+
+  <script>
+    const catalog={1:{id:1,name:'web klasik',price:10000},2:{id:2,name:'web keren',price:15000},3:{id:3,name:'free req',price:18000}};
+    let cart={};
+
+    function formatIDR(n){return'Rp'+n.toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.')}
+
+    function glowCart(){const box=document.querySelector('.card-cart');box.classList.add('cart-glow');setTimeout(()=>box.classList.remove('cart-glow'),420)}
+
+    function renderCart(){
+      const list=document.getElementById('cart-list');
+      const summary=document.getElementById('cart-summary');
+      const totalEl=document.getElementById('cart-total');
+      list.innerHTML='';
+      const ids=Object.keys(cart);
+      if(ids.length===0){list.innerHTML='<p class="cart-empty">Keranjang kosong — tambahkan barang dengan menekan tombol <strong>Beli</strong>.</p>';summary.style.display='none';return;}
+      let total=0;
+      ids.forEach(id=>{
+        const item=catalog[id];const qty=cart[id];
+        const row=document.createElement('div');row.className='cart-item';
+        row.innerHTML=`<div><strong>${item.name}</strong><div style="font-size:13px;color:var(--muted)">${formatIDR(item.price)} × ${qty}</div></div><div style="text-align:right"><div style="font-weight:700">${formatIDR(item.price*qty)}</div><div style="margin-top:6px"><button class='small-btn view' onclick='decrease(${id})'>-</button> <button class='small-btn view' onclick='increase(${id})'>+</button></div></div>`;
+        list.appendChild(row);total+=item.price*qty;
+      });
+      totalEl.textContent=formatIDR(total);
+      summary.style.display='block';
+    }
+
+    function addToCart(id){cart[id]=(cart[id]||0)+1;renderCart();glowCart();}
+    function increase(id){addToCart(id)}
+    function decrease(id){if(!cart[id])return;cart[id]--;if(cart[id]<=0)delete cart[id];renderCart();}
+    function clearCart(){cart={};renderCart();}
+
+    function checkout(){alert('Checkout demo. Pesan WA akan dipasang nanti.');}
+
+    renderCart();
+  </script>
+</body>
+</html>
